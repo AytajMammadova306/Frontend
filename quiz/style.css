@@ -29,5 +29,5 @@ button:hover{
     background-color: #4B2DB8;
 }
 input:focus{
-    outline:3px, solid #613CE6;
+    outline:3px solid #613CE6;
 }
