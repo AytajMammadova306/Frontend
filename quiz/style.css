@@ -1,0 +1,33 @@
+body{
+    display: flex;
+    background: #EDEAFF;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+.form-items{
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    padding:10px;
+}
+.form-group{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+input,button{
+    width:100%
+}
+button{
+    background-color: #613CE6;
+    color: white;
+}
+button:hover{
+    background-color: #4B2DB8;
+}
+input:focus{
+    outline:3px, solid #613CE6;
+}
