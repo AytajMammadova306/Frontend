@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>Task Manager</h1>
+                <p>Manage your daily tasks easily.</p>
+            </div>
+            <div class="header-buttons">
+                <button id="themeBtn">🌙 Dark Mode</button>
+                <button id="addTaskBtn">+ Add New Task</button>
+            </div>
+        </header>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed Tasks</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Tasks</h3>
+                <p id="pendingTasks">0</p>
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <section class="progress-section">
+            <h3>Progress</h3>
+            <div class="progress-container">
+                <div id="progressBar"></div>
+            </div>
+            <p id="progressText">0% completed</p>
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="filters">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+            >
+
+            <select id="userFilter">
+                <option value="all">All Users</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="all">All Statuses</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+            </select>
+
+            <button id="resetBtn">Reset Filters</button>
+        </section>
+
+        <!-- Task List -->
+        <section>
+            <h2>My Tasks</h2>
+
+            <p id="loading">Loading tasks...</p>
+            <p id="error" class="error"></p>
+            <p id="noTasks" class="hidden">No Tasks Found</p>
+
+            <div id="taskList"></div>
+        </section>
+
+        <!-- Pagination -->
+        <div class="pagination">
+            <button id="prevBtn">Previous</button>
+            <span id="pageInfo">Page 1</span>
+            <button id="nextBtn">Next</button>
+        </div>
+
+        <!-- Delete Completed -->
+        <button id="deleteCompletedBtn" class="delete-all">
+            Delete All Completed Tasks
+        </button>
+
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+
+            <h2 id="modalTitle">Add New Task</h2>
+
+            <form id="taskForm">
+
+                <label for="taskTitle">Task Title</label>
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Enter task title"
+                    required
+                    minlength="3"
+                >
+
+                <label for="taskUser">Select User</label>
+                <select id="taskUser" required>
+                    <option value="">Select a user</option>
+                </select>
+
+                <div class="modal-buttons">
+                    <button type="submit" id="saveBtn">Save</button>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
